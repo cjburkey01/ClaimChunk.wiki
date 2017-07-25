@@ -49,7 +49,7 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * The price to claim a chunk.
 
 `unclaimReward`
-* Default: 0.0
+* Default: 10.0
 * The refund for unclaiming a chunk.
 
 ## Dynmap
