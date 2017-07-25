@@ -29,7 +29,7 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * The color for a success message to be shown.
 
 `infoColor`
-* Default: `DARK_GREEN`
+* Default: `GOLD`
 * The color for an unimportant message to be shown.
 
 ## Chunk Settings
