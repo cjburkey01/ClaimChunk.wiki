@@ -31,3 +31,33 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 `infoColor`
 * Default: `DARK_GREEN`
 * The color for an unimportant message to be shown.
+
+## Chunk Settings
+
+`blockInteractionInOtherPlayersChunks`
+* Default: `true`
+* If enabled, players cannot interact with blocks in chunks where they have not been given access by the owner.
+
+## Economy
+
+`enableEconomy`
+* Default: `true`
+* Whether or not to use the built in economy system. If enabled, Vault and a Vault-supported economy plugin will be required.
+
+`claimPrice`
+* Default: 100.0
+* The price to claim a chunk.
+
+`unclaimReward`
+* Default: 0.0
+* The refund for unclaiming a chunk.
+
+## Dynmap
+
+`useDynmap`
+* Default: `true`
+* Whether or not to use the build in Dynmap implementation. If true and Dynmap is not found, the console will remind you to install Dynmap, but the plugin will function normally.
+
+## Messages
+
+All the following configuration options allow you to change the messages displayed by the plugin, and should be self-explanatory.
