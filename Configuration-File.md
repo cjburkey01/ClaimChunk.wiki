@@ -1,4 +1,4 @@
-The configuration file for ClaimChunk is really quite simple, but if you need a better explanation, look no further.
+The configuration file for ClaimChunk is really quite simple, but if you need a better explanation, look no further. The config file may be found in this directory: `<SERVER>/plugins/ClaimChunk/config.yml`
 
 ## Title Settings
 `useTitlesInsteadOfChat`
@@ -61,3 +61,50 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 ## Messages
 
 All the following configuration options allow you to change the messages displayed by the plugin, and should be self-explanatory.
+
+## Example
+
+This is the example configuration file that is provided by default:
+
+```
+useTitlesInsteadOfChat: true
+titleFadeInTime: 20
+titleStayTime: 140
+titleFadeOutTime: 20
+
+errorColor: RED
+successColor: GREEN
+infoColor: DARK_GREEN
+
+blockInteractionInOtherPlayersChunks: true
+
+useEconomy: true
+claimPrice: 100.0
+unclaimReward: 0.0
+
+useDynmap: true
+
+langNoPermToClaim: 'You do not have permission to claim chunks.'
+langChunkAlreadyOwned: 'This chunk is already claimed.'
+langTooManyChunks: 'You own the maximum number of chunks.'
+langChunkClaimed: 'Chunk claimed!'
+langNotEnoughMoney: 'You do not have enough money.'
+
+langNoPermToUnclaim: 'You do not have permission to unclaim chunks.'
+langChunkAlreadyNotClaimed: 'This chunk is not owned.'
+langNotYourChunk: 'You do not own this chunk.'
+langChunkUnclaimed: 'Chunk unclaimed!'
+langUnlclaimReward: 'You have been refunded %%AMT%%.'
+
+landNoPermToAccess: 'You do not have permission to give access to chunks.'
+langAccessArgUsage: 'Usage: /accesschunks <player>'
+langAccessHelp: 'Gives <player> access to interact with all blocks in your claimed chunks.'
+langHasAccess: '%%PLAYER%% now has access to your chunks.'
+langNoLongerHasAccess: '%%PLAYER%% no longer has access to your chunks.'
+langPlayerNotFound: 'That player has not joined the server before.'
+langNotYourself: 'You already have access to your own chunks.'
+
+langChunkOwner: 'Entering the territory of %%PLAYER%%'
+
+langCannotEditThisChunk: 'You cannot edit this chunk.'
+```
