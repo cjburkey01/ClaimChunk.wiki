@@ -2,17 +2,20 @@ This plugin was built upon the idea that there should not be any extremely long 
 
 ## Usage
 
-`/claimchunk`
-* Permission: `claimchunk.claim`
-* Default: All players
-* Claims the chunk that the executor is currently standing on, but only if it is not already claimed.
+All commands require the `claimchunk.base` permission.
 
-`/unclaimchunk`
+`/chunk claim`
+* Permission: `claimchunk.claim`
+* Claims the chunk that the executor is currently standing on, but only if it is not already claimed. Displays particle effects to outline the chunk, but only to the executor.
+
+`/chunk claim`
 * Permission: `claimchunk.unclaim`
-* Default: All players
 * Unclaims the chunk that the executor is currently standing on, but only if they are the owner.
 
-`/accesschunk <player>`
+`/chunk access <player>`
 * Permission: `claimchunk.access`
-* Default: All players
 * Gives `<player>` access to all of the executor's chunks. They still cannot claim over the chunks or unclaim them, but they may interact with the blocks inside the chunks.
+
+`/chunk show [seconds]`
+* No permission
+* Shows a chunk outline around the current chunk (for `[seconds]` seconds, if `[seconds]` is provided). Only visible to the executor.
