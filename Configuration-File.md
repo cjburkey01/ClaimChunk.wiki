@@ -38,6 +38,10 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * If enabled, players cannot interact with blocks in chunks where they have not been given access by the owner.
 
+`maxChunksClaimed`
+* Default: `50`
+* If set to an integer above `0`, that integer will be the limit on chunks a single player may own at one time.
+
 ## Economy
 
 `enableEconomy`
@@ -45,11 +49,11 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Whether or not to use the built in economy system. If enabled, Vault and a Vault-supported economy plugin will be required.
 
 `claimPrice`
-* Default: 100.0
+* Default: `100.0`
 * The price to claim a chunk.
 
 `unclaimReward`
-* Default: 10.0
+* Default: `10.0`
 * The refund for unclaiming a chunk.
 
 ## Dynmap
