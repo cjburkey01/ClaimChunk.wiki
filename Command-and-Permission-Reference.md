@@ -4,6 +4,10 @@ This plugin was built upon the idea that there should not be any extremely long 
 
 All commands require the `claimchunk.base` permission.
 
+`/chunk help`
+* No permission
+* Displays the in-game command list and descriptions.
+
 `/chunk claim`
 * Permission: `claimchunk.claim`
 * Claims the chunk that the executor is currently standing on, but only if it is not already claimed. Displays particle effects to outline the chunk, but only to the executor.
