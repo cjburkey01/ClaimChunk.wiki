@@ -22,4 +22,4 @@ All commands require the `claimchunk.base` permission.
 
 `/chunk show [seconds]`
 * No permission
-* Shows a chunk outline around the current chunk (for `[seconds]` seconds, if `[seconds]` is provided). Only visible to the executor.
+* Shows a chunk outline around the current chunk (for `[seconds]` seconds where `[seconds]` is between 1-10, if `[seconds]` is provided). Particles only visible to the executor.
