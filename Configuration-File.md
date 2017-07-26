@@ -56,6 +56,10 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `10.0`
 * The refund for unclaiming a chunk.
 
+`particlesWhenClaiming`
+* Default: `true`
+* Whether or not to show the chunk border particles when a chunk is claimed. (Only to the claimer)
+
 ## Dynmap
 
 `useDynmap`
@@ -87,6 +91,7 @@ maxChunksClaimed: 50
 useEconomy: true
 claimPrice: 100.0
 unclaimReward: 10.0
+particlesWhenClaiming: true
 
 useDynmap: true
 
