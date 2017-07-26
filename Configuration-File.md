@@ -74,21 +74,25 @@ titleFadeOutTime: 20
 
 errorColor: RED
 successColor: GREEN
-infoColor: DARK_GREEN
+infoColor: GOLD
 
 blockInteractionInOtherPlayersChunks: true
+# Set max to any number less than 1 for infinite chunks.
+maxChunksClaimed: 50
 
 useEconomy: true
 claimPrice: 100.0
-unclaimReward: 0.0
+unclaimReward: 10.0
 
 useDynmap: true
 
+langNoPermToUse: 'You do not have permission to use ClaimChunk.'
 langNoPermToClaim: 'You do not have permission to claim chunks.'
 langChunkAlreadyOwned: 'This chunk is already claimed.'
 langTooManyChunks: 'You own the maximum number of chunks.'
 langChunkClaimed: 'Chunk claimed!'
 langNotEnoughMoney: 'You do not have enough money.'
+langMaxChunks: 'You already own the maximum number of chunks.'
 
 langNoPermToUnclaim: 'You do not have permission to unclaim chunks.'
 langChunkAlreadyNotClaimed: 'This chunk is not owned.'
@@ -97,7 +101,6 @@ langChunkUnclaimed: 'Chunk unclaimed!'
 langUnlclaimReward: 'You have been refunded %%AMT%%.'
 
 landNoPermToAccess: 'You do not have permission to give access to chunks.'
-langAccessArgUsage: 'Usage: /accesschunks <player>'
 langAccessHelp: 'Gives <player> access to interact with all blocks in your claimed chunks.'
 langHasAccess: '%%PLAYER%% now has access to your chunks.'
 langNoLongerHasAccess: '%%PLAYER%% no longer has access to your chunks.'
@@ -105,6 +108,8 @@ langPlayerNotFound: 'That player has not joined the server before.'
 langNotYourself: 'You already have access to your own chunks.'
 
 langChunkOwner: 'Entering the territory of %%PLAYER%%'
+langChunkSelf: 'Entering your territory'
+langChunkLeave: 'Entering unclaimed territory.'
 
 langCannotEditThisChunk: 'You cannot edit this chunk.'
 ```
