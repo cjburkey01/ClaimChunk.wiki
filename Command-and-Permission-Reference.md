@@ -12,7 +12,7 @@ All commands require the `claimchunk.base` permission.
 * Permission: `claimchunk.claim`
 * Claims the chunk that the executor is currently standing on, but only if it is not already claimed. Displays particle effects to outline the chunk, but only to the executor.
 
-`/chunk claim`
+`/chunk unclaim`
 * Permission: `claimchunk.unclaim`
 * Unclaims the chunk that the executor is currently standing on, but only if they are the owner.
 
