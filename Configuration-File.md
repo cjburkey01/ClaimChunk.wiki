@@ -34,13 +34,27 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 
 ## Chunk Settings
 
-`blockInteractionInOtherPlayersChunks`
-* Default: `true`
-* If enabled, players cannot interact with blocks in chunks where they have not been given access by the owner.
-
 `maxChunksClaimed`
 * Default: `50`
 * If set to an integer above `0`, that integer will be the limit on chunks a single player may own at one time.
+
+`particlesWhenClaiming`
+* Default: `true`
+* Displays particle effects when a chunk is claimed.
+
+## Protection
+
+`blockPlayerChanges`
+* Default: `true`
+* If enabled, players cannot interact with blocks in chunks where they have not been given access by the owner.
+
+`blockTnt`
+* Default: `true`
+* If enabled, TNT will not explode on claimed land.
+
+`blockCreeper`
+* Default: `true`
+* If enabled, creepers will not explode on claimed land.
 
 ## Economy
 
@@ -56,15 +70,25 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `10.0`
 * The refund for unclaiming a chunk.
 
-`particlesWhenClaiming`
+`firstFree`
 * Default: `true`
-* Whether or not to show the chunk border particles when a chunk is claimed. (Only to the claimer)
+* If enabled, the first chunk a player claims is free.
 
 ## Dynmap
 
 `useDynmap`
 * Default: `true`
 * Whether or not to use the build in Dynmap implementation. If true and Dynmap is not found, the console will remind you to install Dynmap, but the plugin will function normally.
+
+## Data
+
+`saveDataInterval`
+* Default: `5`
+* How often (in minutes) that data will be saved and reloaded.
+
+## Database
+
+**NOT IMPLEMENTED**
 
 ## Messages
 
@@ -75,50 +99,75 @@ All the following configuration options allow you to change the messages display
 This is the example configuration file that is provided by default:
 
 ```
-useTitlesInsteadOfChat: true
-titleFadeInTime: 20
-titleStayTime: 140
-titleFadeOutTime: 20
+titles:
+  useTitlesInsteadOfChat: true
+  titleFadeInTime: 20
+  titleStayTime: 140
+  titleFadeOutTime: 20
 
-errorColor: RED
-successColor: GREEN
-infoColor: GOLD
+colors:
+  errorColor: RED
+  successColor: GREEN
+  infoColor: GOLD
 
-blockInteractionInOtherPlayersChunks: true
-# Set max to any number less than 1 for infinite chunks.
-maxChunksClaimed: 50
+chunks:
+  maxChunksClaimed: 50
+  particlesWhenClaiming: true
+  
+protection:
+  blockPlayerChanges: true
+  blockTnt: true
+  blockCreeper: true
 
-useEconomy: true
-claimPrice: 100.0
-unclaimReward: 10.0
-particlesWhenClaiming: true
+economy:
+  useEconomy: true
+  claimPrice: 100.0
+  unclaimReward: 10.0
+  firstFree: true
 
-useDynmap: true
+dynmap:
+  useDynmap: true
 
-langNoPermToUse: 'You do not have permission to use ClaimChunk.'
-langNoPermToClaim: 'You do not have permission to claim chunks.'
-langChunkAlreadyOwned: 'This chunk is already claimed.'
-langTooManyChunks: 'You own the maximum number of chunks.'
-langChunkClaimed: 'Chunk claimed!'
-langNotEnoughMoney: 'You do not have enough money.'
-langMaxChunks: 'You already own the maximum number of chunks.'
+data:
+  # In minutes
+  saveDataInterval: 5
 
-langNoPermToUnclaim: 'You do not have permission to unclaim chunks.'
-langChunkAlreadyNotClaimed: 'This chunk is not owned.'
-langNotYourChunk: 'You do not own this chunk.'
-langChunkUnclaimed: 'Chunk unclaimed!'
-langUnlclaimReward: 'You have been refunded %%AMT%%.'
+# Not implemented yet
+database:
+  useDatabase: false
+  hostname: '127.0.0.1'
+  port: 3306
+  database: 'MyServer'
+  username: 'root'
+  password: ''
 
-landNoPermToAccess: 'You do not have permission to give access to chunks.'
-langAccessHelp: 'Gives <player> access to interact with all blocks in your claimed chunks.'
-langHasAccess: '%%PLAYER%% now has access to your chunks.'
-langNoLongerHasAccess: '%%PLAYER%% no longer has access to your chunks.'
-langPlayerNotFound: 'That player has not joined the server before.'
-langNotYourself: 'You already have access to your own chunks.'
-
-langChunkOwner: 'Entering the territory of %%PLAYER%%'
-langChunkSelf: 'Entering your territory'
-langChunkLeave: 'Entering unclaimed territory.'
-
-langCannotEditThisChunk: 'You cannot edit this chunk.'
+messages:
+  noPluginPerm: 'You do not have permission to use ClaimChunk.'
+  claimNoPerm: 'You do not have permission to claim chunks.'
+  claimAlreadyOwned: 'This chunk is already claimed.'
+  claimTooMany: 'You own the maximum number of chunks.'
+  claimSuccess: 'Chunk claimed!'
+  claimFree: 'First chunk is free!'
+  claimNotEnoughMoney: 'You do not have enough money.'
+  unclaimNoPerm: 'You do not have permission to unclaim chunks.'
+  unclaimNotOwned: 'This chunk is not owned.'
+  unclaimNotOwner: 'You do not own this chunk.'
+  unclaimSuccess: 'Chunk unclaimed!'
+  unclaimRefund: 'You have been refunded %%AMT%%.'
+  accessNoPerm: 'You do not have permission to give access to chunks.'
+  accessHelp: 'Gives <player> access to interact with all blocks in your claimed chunks.'
+  accessHas: '%%PLAYER%% now has access to your chunks.'
+  accessNoLongerHas: '%%PLAYER%% no longer has access to your chunks.'
+  accessNoPlayer: 'That player has not joined the server before.'
+  accessOneself: 'You already have access to your own chunks.'
+  nameClear: 'Your name has been cleared.'
+  nameNotSet: 'You do not have a custom name set.'
+  nameSet: 'Your name has been set: %%NAME%%.'
+  chunkOwner: 'Entering the territory of %%PLAYER%%.'
+  chunkSelf: 'Entering your own territory.'
+  chunkLeave: 'Entering unclaimed territory.'
+  chunkNoEdit: 'You cannot edit this chunk.'
+  autoNoPerm: 'You may not auto-claim chunks.'
+  autoEnabled: 'Automatic claiming enabled.'
+  autoDisabled: 'Automatic claiming disabled.'
 ```
