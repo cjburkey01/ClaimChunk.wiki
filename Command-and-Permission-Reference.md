@@ -1,4 +1,4 @@
-This plugin was built upon the idea that there should not be any extremely long command chains players would have the misfortune of typing. There are currently only three commands that any player will have to type.
+This plugin was built upon the idea that there should not be any extremely long command chains players would have the misfortune of typing. Luckily, that idea seems to have made the plugin perfect for any server looking for a nice and simple chunk-claiming system
 
 ## Usage
 
