@@ -23,3 +23,11 @@ All commands require the `claimchunk.base` permission.
 `/chunk show [seconds]`
 * No permission
 * Shows a chunk outline around the current chunk (for `[seconds]` seconds where `[seconds]` is between 1-10, if `[seconds]` is provided). Particles only visible to the executor.
+
+`/chunk name [name]`
+* No permission
+* Changes the name displayed when someone enters the player's land to `[name]`, if `[name]` is supplied. If it is not supplied, the name is cleared.
+
+`/chunk auto`
+* Permission: `claimchunk.auto`
+* Toggles autoclaiming mode. If this mode is enabled, the player will attempt to claim any chunk they enter.
