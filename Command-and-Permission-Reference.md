@@ -4,6 +4,8 @@ This plugin was built upon the idea that there should not be any extremely long 
 
 All commands require the `claimchunk.base` permission.
 
+Use `claimchunk.admin` to allow players to modify chunks that are not their own.
+
 `/chunk help`
 * No permission
 * Displays the in-game command list and descriptions.
