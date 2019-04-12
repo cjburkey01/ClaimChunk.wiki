@@ -33,3 +33,6 @@ Use `claimchunk.admin` to allow players to modify chunks that are not their own.
 `/chunk auto`
 * Permission: `claimchunk.auto`
 * Toggles autoclaiming mode. If this mode is enabled, the player will attempt to claim any chunk they enter.
+
+`claimchunk.admin`
+* Allows editing all chunks as if they were your own.
