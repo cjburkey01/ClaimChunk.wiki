@@ -42,7 +42,23 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * Displays particle effects when a chunk is claimed.
 
+`automaticUnclaimSeconds`
+* Default: `-1`
+* Enable automatic unclaiming of inactive players' chunks.
+
+`unclaimCheckIntervalTicks`
+* Default: `1200`
+* How often to check for inactive players to determine if chunks should be automatically unclaimed.
+
+`displayNameOfOwner`
+* Default: `true`
+* Whether or not to display the name of chunk owners when someone enters an owned chunk.
+
 ## Protection
+
+`blockUnclaimedChunks`
+* Default: `false`
+* Whether to protect unclaimed chunks as if they were claimed until someone claims them for themselves.
 
 `blockPlayerChanges`
 * Default: `true`
@@ -55,6 +71,10 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 `blockCreeper`
 * Default: `true`
 * If enabled, creepers will not explode on claimed land.
+
+`protectAnimals`
+* Default: `true`
+* If enabled, other players will be unable to kill entities in a claimed chunk without access.
 
 ## Economy
 
@@ -74,12 +94,6 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * If enabled, the first chunk a player claims is free.
 
-## Dynmap
-
-`useDynmap`
-* Default: `true`
-* Whether or not to use the build in Dynmap implementation. If true and Dynmap is not found, the console will remind you to install Dynmap, but the plugin will function normally.
-
 ## Data
 
 `saveDataInterval`
@@ -98,7 +112,7 @@ All the following configuration options allow you to change the messages display
 
 This is the example configuration file that is provided by default:
 
-```
+```yaml
 titles:
   useTitlesInsteadOfChat: true
   titleFadeInTime: 20
@@ -113,11 +127,16 @@ colors:
 chunks:
   maxChunksClaimed: 50
   particlesWhenClaiming: true
-  
+  automaticUnclaimSeconds: -1
+  unclaimCheckIntervalTicks: 1200
+  displayNameOfOwner: true
+
 protection:
+  blockUnclaimedChunks: false
   blockPlayerChanges: true
   blockTnt: true
   blockCreeper: true
+  protectAnimals: true
 
 economy:
   useEconomy: true
@@ -125,14 +144,9 @@ economy:
   unclaimReward: 10.0
   firstFree: true
 
-dynmap:
-  useDynmap: true
-
 data:
-  # In minutes
   saveDataInterval: 5
 
-# Not implemented yet
 database:
   useDatabase: false
   hostname: '127.0.0.1'
@@ -170,4 +184,5 @@ messages:
   autoNoPerm: 'You may not auto-claim chunks.'
   autoEnabled: 'Automatic claiming enabled.'
   autoDisabled: 'Automatic claiming disabled.'
+  reloadNoPerm: 'You do not have permission to use that sub command'
 ```
