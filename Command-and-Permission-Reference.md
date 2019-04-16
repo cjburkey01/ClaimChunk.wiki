@@ -18,9 +18,9 @@ Use `claimchunk.admin` to allow players to modify chunks that are not their own.
 * Permission: `claimchunk.unclaim`
 * Unclaims the chunk that the executor is currently standing on, but only if they are the owner.
 
-`/chunk access <player>`
+`/chunk access [player]`
 * Permission: `claimchunk.access`
-* Gives `<player>` access to all of the executor's chunks. They still cannot claim over the chunks or unclaim them, but they may interact with the blocks inside the chunks.
+* Gives `[player]` access to all of the executor's chunks. They still cannot claim over the chunks or unclaim them, but they may interact with the blocks inside the chunks. If no player is provided this will list all players with access to the executor of this command.
 
 `/chunk show [seconds]`
 * No permission
