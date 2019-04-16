@@ -5,6 +5,14 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 * Default: `true`
 * Whether or not to use the title api. Messages will rarely be shown in chat if this is true.
 
+`displayChunkInActionBarTitle`
+* Default: `false`
+* Whether or not to use action bar messages for entering/leaving chunks instead of the subtitles.
+
+`displayEverythingActionBar`
+* Default: `false`
+* Whether or not to use action bar titles for everything instead of the subtitles.
+
 `titleFadeInTime`
 * Default: `20`
 * The time (in ticks) during which the titles (if enabled) will fade in.
@@ -115,6 +123,8 @@ This is the example configuration file that is provided by default:
 ```yaml
 titles:
   useTitlesInsteadOfChat: true
+  displayChunkInActionBarTitle: false
+  displayEverythingActionBar: false
   titleFadeInTime: 20
   titleStayTime: 140
   titleFadeOutTime: 20
@@ -172,12 +182,14 @@ messages:
   accessHelp: 'Gives <player> access to interact with all blocks in your claimed chunks.'
   accessHas: '%%PLAYER%% now has access to your chunks.'
   accessNoLongerHas: '%%PLAYER%% no longer has access to your chunks.'
+  accessToggleMultiple: 'The provided players'' access to your chunks has been toggled.'
   accessNoPlayer: 'That player has not joined the server before.'
   accessOneself: 'You already have access to your own chunks.'
   nameClear: 'Your name has been cleared.'
   nameNotSet: 'You do not have a custom name set.'
   nameSet: 'Your name has been set: %%NAME%%.'
   chunkOwner: 'Entering the territory of %%PLAYER%%.'
+  unknownChunkOwner: 'Entering claimed territory.'
   chunkSelf: 'Entering your own territory.'
   chunkLeave: 'Entering unclaimed territory.'
   chunkNoEdit: 'You cannot edit this chunk.'
