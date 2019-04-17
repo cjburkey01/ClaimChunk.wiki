@@ -77,6 +77,10 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * Whether or not to display the name of chunk owners when someone enters an owned chunk.
 
+`defaultSendAlertsToOwner`
+* Default: `true`
+* Whether the owners of chunks should be alerted when someone enters their chunks. This can be toggled with the command `/chunk alert` but this is the default setting.
+
 ## Protection Settings
 
 `blockUnclaimedChunks`
