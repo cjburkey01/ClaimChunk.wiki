@@ -1,6 +1,6 @@
 The configuration file for ClaimChunk is really quite simple, but if you need a better explanation, look no further. The config file may be found in this directory: `<SERVER>/plugins/ClaimChunk/config.yml`
 
-## Links:
+## Sections:
 
 * [Title Settings](#title-settings)
 * [Color Settings](#color-settings)
