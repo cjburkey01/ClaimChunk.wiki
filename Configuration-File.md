@@ -173,6 +173,7 @@ chunks:
   automaticUnclaimSeconds: -1
   unclaimCheckIntervalTicks: 1200
   displayNameOfOwner: true
+  defaultSendAlertsToOwner: true
 
 protection:
   blockUnclaimedChunks: false
@@ -236,4 +237,5 @@ messages:
   autoEnabled: 'Automatic claiming enabled.'
   autoDisabled: 'Automatic claiming disabled.'
   reloadNoPerm: 'You do not have permission to use that sub command'
+  playerEnterChunk: '%%PLAYER%% has entered your claimed chunk'
 ```
