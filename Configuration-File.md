@@ -10,6 +10,8 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 * [Economy Settings](#economy-settings)
 * [Data Saving Settings](#data-saving-settings)
 * [Database Connection Settings](#database-connection-settings)
+* [Messages Settings](#messages-settings)
+* [Example Configuration File](#example-configuration-file)
 
 ## Title Settings
 
@@ -139,11 +141,11 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 
 **NOT IMPLEMENTED**
 
-## Messages
+## Messages Settings
 
 All the following configuration options allow you to change the messages displayed by the plugin, and should be self-explanatory.
 
-## Example
+## Example Configuration File
 
 This is the example configuration file that is provided by default:
 
@@ -175,6 +177,11 @@ protection:
   blockCreeper: true
   protectAnimals: true
 
+worldguard:
+  allowClaimsInRegionsByDefault: true
+  allowClaimingInNonGuardedWorlds: true
+  allowAdminOverride: true
+
 economy:
   useEconomy: true
   claimPrice: 100.0
@@ -195,6 +202,7 @@ database:
 messages:
   noPluginPerm: 'You do not have permission to use ClaimChunk.'
   claimNoPerm: 'You do not have permission to claim chunks.'
+  claimWorldGuardBlock: 'You cannot claim chunks here.'
   claimAlreadyOwned: 'This chunk is already claimed.'
   claimTooMany: 'You own the maximum number of chunks.'
   claimSuccess: 'Chunk claimed!'
