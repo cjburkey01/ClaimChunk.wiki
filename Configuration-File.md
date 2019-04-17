@@ -1,6 +1,7 @@
 The configuration file for ClaimChunk is really quite simple, but if you need a better explanation, look no further. The config file may be found in this directory: `<SERVER>/plugins/ClaimChunk/config.yml`
 
 ## Title Settings
+
 `useTitlesInsteadOfChat`
 * Default: `true`
 * Whether or not to use the title api. Messages will rarely be shown in chat if this is true.
@@ -26,6 +27,7 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 * The time (in ticks) during which the titles (if enabled) will fade out.
 
 ## Color Settings
+
 These colors apply to the messages whether or not `useTitlesInsteadOfChat` is enabled.
 
 `errorColor`
@@ -83,6 +85,20 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 `protectAnimals`
 * Default: `true`
 * If enabled, other players will be unable to kill entities in a claimed chunk without access.
+
+## WorldGuard
+
+`allowClaimsInRegionsByDefault`
+* Default: `true`
+* Whether players should be allowed to claim chunks that contain/touch WorldGuard regions by default. If enabled, regions in which that players should not be able to claim land will need to have the flag `chunk-claim` explicitly set to `DENY`.
+
+`allowClaimingInNonGuardedWorlds`
+* Default: `true`
+* Whether to allow players to claim chunks in worlds where WorldGuard is not enabled.
+
+`allowAdminOverride`
+* Default: `true`
+* Whether players with the `claimchunk.admin` permission should be permitted to claim chunks that conflict with WorldGuard regions.
 
 ## Economy
 
