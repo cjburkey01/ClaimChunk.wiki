@@ -1,5 +1,16 @@
 The configuration file for ClaimChunk is really quite simple, but if you need a better explanation, look no further. The config file may be found in this directory: `<SERVER>/plugins/ClaimChunk/config.yml`
 
+## Links:
+
+* [Title Settings](#title-settings)
+* [Color Settings](#color-settings)
+* [Chunk Settings](#chunk-settings)
+* [Protection Settings](#protection-settings)
+* [WorldGuard Integration](#worldguard-integration)
+* [Economy Settings](#economy-settings)
+* [Data Saving Settings](#data-saving-settings)
+* [Database Connection Settings](#database-connection-settings)
+
 ## Title Settings
 
 `useTitlesInsteadOfChat`
@@ -64,7 +75,7 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * Whether or not to display the name of chunk owners when someone enters an owned chunk.
 
-## Protection
+## Protection Settings
 
 `blockUnclaimedChunks`
 * Default: `false`
@@ -86,7 +97,7 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * If enabled, other players will be unable to kill entities in a claimed chunk without access.
 
-## WorldGuard
+## WorldGuard Integration
 
 `allowClaimsInRegionsByDefault`
 * Default: `true`
@@ -100,7 +111,7 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * Whether players with the `claimchunk.admin` permission should be permitted to claim chunks that conflict with WorldGuard regions.
 
-## Economy
+## Economy Settings
 
 `enableEconomy`
 * Default: `true`
@@ -118,13 +129,13 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * If enabled, the first chunk a player claims is free.
 
-## Data
+## Data Saving Settings
 
 `saveDataInterval`
 * Default: `5`
 * How often (in minutes) that data will be saved and reloaded.
 
-## Database
+## Database Connection Settings
 
 **NOT IMPLEMENTED**
 
