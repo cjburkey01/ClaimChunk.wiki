@@ -3,15 +3,27 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 ## Sections:
 
 * [Title Settings](#title-settings)
+* [Log Settings](#log-settings)
 * [Color Settings](#color-settings)
 * [Chunk Settings](#chunk-settings)
 * [Protection Settings](#protection-settings)
 * [WorldGuard Integration](#worldguard-integration)
+* [Dynmap Integration](#dynmap-integration)
 * [Economy Settings](#economy-settings)
 * [Data Saving Settings](#data-saving-settings)
 * [Database Connection Settings](#database-connection-settings)
 * [Messages Settings](#messages-settings)
 * [Example Configuration File](#example-configuration-file)
+
+## Log Settings
+
+`debugSpam`
+* Default: `true`
+* Whether or not to display extra debug information in the console. This *is* excessive.
+
+`anonymousMetrics`
+* Default: `true`
+* Whether or not to send anonymous statistics regarding plugin and Spigot versions to allow better targeted bug fixes and features.
 
 ## Title Settings
 
@@ -81,6 +93,10 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * Whether the owners of chunks should be alerted when someone enters their chunks. This can be toggled with the command `/chunk alert` but this is the default setting.
 
+`disabledWorlds`
+* Default: `[]`
+* An array of worlds in which ClaimChunk will not be usable by normal players. If `worldguard.allowAdminOverride` is true, however, admins may override this and claim chunks in these worlds.
+
 ## Protection Settings
 
 `blockUnclaimedChunks`
@@ -116,6 +132,12 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 `allowAdminOverride`
 * Default: `true`
 * Whether players with the `claimchunk.admin` permission should be permitted to claim chunks that conflict with WorldGuard regions.
+
+## Dynmap Integration
+
+`allowClaimsInRegionsByDefault`
+* Default: `0xFF3333`
+* The default color for players' claimed territories on the map. If players don't have the permission to change their own color, then this is the color that will be used everywhere for ClaimChunk on dynmap.
 
 ## Economy Settings
 
@@ -154,6 +176,10 @@ All the following configuration options allow you to change the messages display
 This is the example configuration file that is provided by default:
 
 ```yaml
+log:
+  debugSpam: true
+  anonymousMetrics: true
+
 titles:
   useTitlesInsteadOfChat: true
   displayChunkInActionBarTitle: false
@@ -174,6 +200,8 @@ chunks:
   unclaimCheckIntervalTicks: 1200
   displayNameOfOwner: true
   defaultSendAlertsToOwner: true
+  maxPerListPage: 5
+  disabledWorlds: []
 
 protection:
   blockUnclaimedChunks: false
@@ -181,11 +209,15 @@ protection:
   blockTnt: true
   blockCreeper: true
   protectAnimals: true
+  blockPvp: false
 
 worldguard:
   allowClaimsInRegionsByDefault: true
   allowClaimingInNonGuardedWorlds: true
   allowAdminOverride: true
+
+dynmap:
+  defaultColor: 0xFF3333
 
 economy:
   useEconomy: true
@@ -205,12 +237,14 @@ database:
   password: ''
 
 messages:
+  errEnterValidNum: 'Please enter a valid number'
   noPluginPerm: 'You do not have permission to use ClaimChunk.'
   claimNoPerm: 'You do not have permission to claim chunks.'
-  claimWorldGuardBlock: 'You cannot claim chunks here.'
+  claimLocationBlock: 'You cannot claim chunks here.'
   claimAlreadyOwned: 'This chunk is already claimed.'
   claimTooMany: 'You own the maximum number of chunks.'
-  claimSuccess: 'Chunk claimed!'
+  claimSuccess: 'Chunk claimed for %%PRICE%%!'
+  claimNoCost: 'Free'
   claimFree: 'First chunk is free!'
   claimNotEnoughMoney: 'You do not have enough money.'
   unclaimNoPerm: 'You do not have permission to unclaim chunks.'
@@ -218,6 +252,7 @@ messages:
   unclaimNotOwner: 'You do not own this chunk.'
   unclaimSuccess: 'Chunk unclaimed!'
   unclaimRefund: 'You have been refunded %%AMT%%.'
+  unclaimAll: 'Unclaimed %%CHUNKS%% chunks.'
   accessNoPerm: 'You do not have permission to give access to chunks.'
   accessHelp: 'Gives <player> access to interact with all blocks in your claimed chunks.'
   accessHas: '%%PLAYER%% now has access to your chunks.'
@@ -231,11 +266,28 @@ messages:
   chunkOwner: 'Entering the territory of %%PLAYER%%.'
   unknownChunkOwner: 'Entering claimed territory.'
   chunkSelf: 'Entering your own territory.'
-  chunkLeave: 'Entering unclaimed territory.'
+  chunkLeave: 'Exiting the territory of %%PLAYER%%.'
+  chunkLeaveUnknown: 'Entering unclaimed territory.'
+  chunkLeaveSelf: 'Exiting your territory.'
   chunkNoEdit: 'You cannot edit this chunk.'
+  chunkStay: 'Territory of %%PLAYER%%'
   autoNoPerm: 'You may not auto-claim chunks.'
   autoEnabled: 'Automatic claiming enabled.'
   autoDisabled: 'Automatic claiming disabled.'
   reloadNoPerm: 'You do not have permission to use that sub command'
   playerEnterChunk: '%%PLAYER%% has entered your claimed chunk'
+  enabledAlerts: 'Enabled alerts'
+  disabledAlerts: 'Disabled alerts'
+  helpTitle: 'ClaimChunk Help'
+  helpCommandTitle: '%%CMD%% Help'
+  infoTitle: 'Chunk Information'
+  infoPosition: 'Chunk position: &l%%X%%, %%Z%% in %%WORLD%%'
+  infoOwnerNone: '&5None'
+  infoOwnerUnknown: '&7Unknown'
+  infoOwner: 'Chunk owner: &l%%PLAYER%%'
+  infoNameNone: '&7None'
+  infoName: 'Chunk name: &l%%NAME%%'
+  claimsTitle: 'Claims for %%NAME%% in %%WORLD%%'
+  claimsChunk: '%%X%%, %%Z%%'
+  claimsPagination: 'Page %%PAGE%% of %%MAXPAGE%%'
 ```
