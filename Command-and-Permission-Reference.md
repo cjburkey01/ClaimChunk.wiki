@@ -10,29 +10,41 @@ Use `claimchunk.admin` to allow players to modify chunks that are not their own.
 * No permission
 * Displays the in-game command list and descriptions.
 
+`/chunk info`
+* No permission
+* Display information about the chunk in which the executor is standing such as the owner's name.
+
+`/chunk list [page]`
+* No permission
+* Lists all of the executor's claims in the current world.
+
 `/chunk claim`
 * Permission: `claimchunk.claim`
 * Claims the chunk that the executor is currently standing on, but only if it is not already claimed. Displays particle effects to outline the chunk, but only to the executor.
+
+`/chunk auto`
+* Permission: `claimchunk.auto`
+* Toggles autoclaiming mode. If this mode is enabled, the player will attempt to claim any chunk they enter.
 
 `/chunk unclaim`
 * Permission: `claimchunk.unclaim`
 * Unclaims the chunk that the executor is currently standing on, but only if they are the owner.
 
+`/chunk adminunclaim`
+* Permission: `claimchunk.admin`
+* Unclaim the current chunk whether or not the executor is the chunk's owner.
+
 `/chunk access [player]`
 * Permission: `claimchunk.access`
 * Gives `[player]` access to all of the executor's chunks. They still cannot claim over the chunks or unclaim them, but they may interact with the blocks inside the chunks. If no player is provided this will list all players with access to the executor of this command.
-
-`/chunk show [seconds]`
-* No permission
-* Shows a chunk outline around the current chunk (for `[seconds]` seconds where `[seconds]` is between 1-10, if `[seconds]` is provided). Particles only visible to the executor.
 
 `/chunk name [name]`
 * No permission
 * Changes the name displayed when someone enters the player's land to `[name]`, if `[name]` is supplied. If it is not supplied, the name is cleared.
 
-`/chunk auto`
-* Permission: `claimchunk.auto`
-* Toggles autoclaiming mode. If this mode is enabled, the player will attempt to claim any chunk they enter.
+`/chunk show [seconds]`
+* No permission
+* Shows a chunk outline around the current chunk (for `[seconds]` seconds where `[seconds]` is between 1-10, if `[seconds]` is provided). Particles only visible to the executor.
 
 `/chunk alert`
 * Permission: `claimchunk.alert`
@@ -40,3 +52,12 @@ Use `claimchunk.admin` to allow players to modify chunks that are not their own.
 
 `claimchunk.admin`
 * Allows editing all chunks as if they were your own.
+
+`claimchunk.player`
+* Gives the player the following abilities:
+  * Claim
+  * Unclaim
+  * Change territory display name
+  * Give other players access to their chunks
+  * Toggle alerts for players entering their chunks
+  * Change their Dynmap territory color
