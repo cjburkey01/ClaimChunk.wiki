@@ -2,8 +2,8 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 
 ## Sections:
 
-* [Title Settings](#title-settings)
 * [Log Settings](#log-settings)
+* [Title Settings](#title-settings)
 * [Color Settings](#color-settings)
 * [Chunk Settings](#chunk-settings)
 * [Protection Settings](#protection-settings)
