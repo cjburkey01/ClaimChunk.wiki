@@ -2,6 +2,7 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 
 ## Sections:
 
+* [Basic Settings](#basic-settings)
 * [Log Settings](#log-settings)
 * [Title Settings](#title-settings)
 * [Color Settings](#color-settings)
@@ -15,29 +16,31 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 * [Messages Settings](#messages-settings)
 * [Example Configuration File](#example-configuration-file)
 
+## Basic Settings
+
+`disablePermissions`
+* Default: `false`
+* When enabled, the permissions system will be ignored and users will be treated as if they have the `claimchunk.player` permission by default.
+
 ## Log Settings
 
 `debugSpam`
 * Default: `true`
-* Whether or not to display extra debug information in the console. This *is* excessive.
+* Whether to display extra debug information in the console. This *is* excessive.
 
 `anonymousMetrics`
 * Default: `true`
-* Whether or not to send anonymous statistics regarding plugin and Spigot versions to allow better targeted bug fixes and features.
+* Whether to send anonymous statistics regarding plugin and Spigot versions to allow better targeted bug fixes and features.
 
 ## Title Settings
 
 `useTitlesInsteadOfChat`
 * Default: `true`
-* Whether or not to use the title api. Messages will rarely be shown in chat if this is true.
+* Whether to use the title api. Messages will rarely be shown in chat if this is true.
 
-`displayChunkInActionBarTitle`
+`useActionBar`
 * Default: `false`
-* Whether or not to use action bar messages for entering/leaving chunks instead of the subtitles.
-
-`displayEverythingActionBar`
-* Default: `false`
-* Whether or not to use action bar titles for everything instead of the subtitles.
+* Whether to use action bar messages instead of the subtitles.
 
 `titleFadeInTime`
 * Default: `20`
@@ -53,7 +56,7 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 
 ## Color Settings
 
-These colors apply to the messages whether or not `useTitlesInsteadOfChat` is enabled.
+These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 
 `errorColor`
 * Default: `RED`
@@ -87,11 +90,15 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 
 `displayNameOfOwner`
 * Default: `true`
-* Whether or not to display the name of chunk owners when someone enters an owned chunk.
+* Whether to display the name of chunk owners when someone enters an owned chunk.
 
 `defaultSendAlertsToOwner`
 * Default: `true`
 * Whether the owners of chunks should be alerted when someone enters their chunks. This can be toggled with the command `/chunk alert` but this is the default setting.
+
+`maxPerListPage`
+* Default: `5`
+* The number of chunks to display when listing chunks owned by a player.
 
 `disabledWorlds`
 * Default: `[]`
@@ -119,6 +126,18 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 * Default: `true`
 * If enabled, other players will be unable to kill entities in a claimed chunk without access.
 
+`blockPvp`
+* Default: `false`
+* If enabled, PvP will not be possible within claimed chunks.
+
+`blockedCmds`
+* Default: `[]`
+* An array of commands that may not be used within claimed chunks by any player.
+
+`disableOfflineProtect`
+* Default: `false`
+* When enabled, chunks will not be protected unless the player is online.
+
 ## WorldGuard Integration
 
 `allowClaimsInRegionsByDefault`
@@ -135,7 +154,7 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 
 ## Dynmap Integration
 
-`allowClaimsInRegionsByDefault`
+`defaultColor`
 * Default: `0xFF3333`
 * The default color for players' claimed territories on the map. If players don't have the permission to change their own color, then this is the color that will be used everywhere for ClaimChunk on dynmap.
 
@@ -143,7 +162,7 @@ These colors apply to the messages whether or not `useTitlesInsteadOfChat` is en
 
 `enableEconomy`
 * Default: `true`
-* Whether or not to use the built in economy system. If enabled, Vault and a Vault-supported economy plugin will be required.
+* Whether to use the built in economy system. If enabled, Vault and a Vault-supported economy plugin will be required.
 
 `claimPrice`
 * Default: `100.0`
@@ -176,14 +195,16 @@ All the following configuration options allow you to change the messages display
 This is the example configuration file that is provided by default:
 
 ```yaml
+basic:
+  disablePermissions: false
+
 log:
   debugSpam: true
   anonymousMetrics: true
 
 titles:
   useTitlesInsteadOfChat: true
-  displayChunkInActionBarTitle: false
-  displayEverythingActionBar: false
+  useActionBar: false
   titleFadeInTime: 20
   titleStayTime: 140
   titleFadeOutTime: 20
@@ -210,6 +231,8 @@ protection:
   blockCreeper: true
   protectAnimals: true
   blockPvp: false
+  blockedCmds: []
+  disableOfflineProtect: false
 
 worldguard:
   allowClaimsInRegionsByDefault: true
@@ -223,7 +246,7 @@ economy:
   useEconomy: true
   claimPrice: 100.0
   unclaimReward: 10.0
-  firstFree: true
+  firstFreeChunks: 0
 
 data:
   saveDataInterval: 5
@@ -269,7 +292,7 @@ messages:
   chunkLeave: 'Exiting the territory of %%PLAYER%%.'
   chunkLeaveUnknown: 'Entering unclaimed territory.'
   chunkLeaveSelf: 'Exiting your territory.'
-  chunkNoEdit: 'You cannot edit this chunk.'
+  chunkNoEdit: 'You cannot edit chunks owned by %%PLAYER%%.'
   chunkStay: 'Territory of %%PLAYER%%'
   autoNoPerm: 'You may not auto-claim chunks.'
   autoEnabled: 'Automatic claiming enabled.'
