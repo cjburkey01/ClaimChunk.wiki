@@ -17,6 +17,6 @@ The ranks file can be found within the ClaimChunk data folder: `<SERVER FOLDER>/
 ```
 In this case, the rank `anotherRandomExampleRank` may claim up to 200 chunks while `someRandomExampleRank` may only claim 100. Users who are part of neither rank will be able to claim however many chunks are allotted by default [in the config](https://github.com/cjburkey01/ClaimChunk/wiki/Configuration-File#chunk-settings) and users who are (for some reason) in multiple ranks will be able to claim however many chunks the largest rank can claim. In this example, a cross-rank user would be able to claim 200 because it's larger than 100.
 
-## Permissions
+## Granting Ranks
 
 Users are put into ranks with the permission `claimchunk.chunk.<RANK NAME>`. For example: `claimchunk.claim.someRandomExampleRank` would allow the player to claim up to 100 chunks.
