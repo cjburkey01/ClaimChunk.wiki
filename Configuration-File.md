@@ -12,7 +12,7 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 * [Dynmap Integration](#dynmap-integration)
 * [Economy Settings](#economy-settings)
 * [Data Saving Settings](#data-saving-settings)
-* [Database Connection Settings](#database-connection-settings)
+* [MySQL Database Connection Settings](#mysql-database-connection-settings)
 * [Messages Settings](#messages-settings)
 * [Example Configuration File](#example-configuration-file)
 
