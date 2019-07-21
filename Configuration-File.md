@@ -25,12 +25,12 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 ## Log Settings
 
 `debugSpam`
-* Default: `true`
+* Default: `false`
 * Whether to display extra debug information in the console. This *is* excessive.
 
 `anonymousMetrics`
 * Default: `true`
-* Whether to send anonymous statistics regarding plugin and Spigot versions to allow better targeted bug fixes and features.
+* Whether to send anonymous statistics regarding plugin and Spigot versions to allow better targeted bug fixes and features. Data can be found [on the bStats website](https://bstats.org/plugin/bukkit/ClaimChunk).
 
 ## Title Settings
 
@@ -112,7 +112,11 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 
 `blockPlayerChanges`
 * Default: `true`
-* If enabled, players cannot interact with blocks in chunks where they have not been given access by the owner.
+* If enabled, players cannot break or place blocks in chunks where they have not been given access by the owner.
+
+`blockPlayerChanges`
+* Default: `true`
+* If enabled, players cannot interact with chunks where they have not been given access by the owner.
 
 `blockTnt`
 * Default: `true`
@@ -182,9 +186,43 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 * Default: `5`
 * How often (in minutes) that data will be saved and reloaded.
 
-## Database Connection Settings
+`keepJsonBackups`
+* Default: `true`
+* Whether the claimed chunks and joined players JSON files should be copied into a backups folder every time they are saved. When this is enabled, backups are stored in `/plugins/ClaimChunk/data/backups/` and can be renamed to the correct filename when necessary to restore.
 
-**NOT IMPLEMENTED**
+## MySQL Database Connection Settings
+
+`convertOldData`
+* Default: `true`
+* Whether old JSON data should be added into the database when the database is enabled.
+
+`useDatabase`
+* Default: `true`
+* Whether to try to connect to a MySQL database instead of using JSON files for data storage.
+
+`hostname`
+* Default: `127.0.0.1`
+* The hostname/IP of the database server.
+
+`port`
+* Default: `3306`
+* The port to access the MySQL server.
+
+`database`
+* Default: `MyServer`
+* The name of the database.
+
+`username`
+* Default: `root`
+* The username for the user of the database. This user should have the ability to create tables and select, insert, update, and delete data.
+
+`password`
+* Default: `root`
+* The password for the user to access the database.
+
+`printDebug`
+* Default: `false`
+* Whether to print out the SQL statements when they are executed. This is purely for debug purposes and is useless for most users.
 
 ## Messages Settings
 
@@ -199,7 +237,7 @@ basic:
   disablePermissions: false
 
 log:
-  debugSpam: true
+  debugSpam: false
   anonymousMetrics: true
 
 titles:
@@ -227,6 +265,7 @@ chunks:
 protection:
   blockUnclaimedChunks: false
   blockPlayerChanges: true
+  blockInteractions: true
   blockTnt: true
   blockCreeper: true
   protectAnimals: true
@@ -239,9 +278,6 @@ worldguard:
   allowClaimingInNonGuardedWorlds: true
   allowAdminOverride: true
 
-dynmap:
-  defaultColor: 0xFF3333
-
 economy:
   useEconomy: true
   claimPrice: 100.0
@@ -250,14 +286,17 @@ economy:
 
 data:
   saveDataInterval: 5
+  keepJsonBackups: true
 
 database:
+  convertOldData: true
   useDatabase: false
   hostname: '127.0.0.1'
   port: 3306
   database: 'MyServer'
   username: 'root'
-  password: ''
+  password: 'root'
+  printDebug: false
 
 messages:
   errEnterValidNum: 'Please enter a valid number'
