@@ -63,4 +63,3 @@ Use `claimchunk.update` to allow players to receive a message upon joining that 
   * Change territory display name
   * Give other players access to their chunks
   * Toggle alerts for players entering their chunks
-  * Change their Dynmap territory color
