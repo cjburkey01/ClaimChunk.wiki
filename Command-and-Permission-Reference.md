@@ -52,12 +52,6 @@ Use `claimchunk.update` to allow players to receive a message upon joining that 
 * Permission: `claimchunk.alert`
 * Toggles whether or not you will receive alerts when someone enters your chunks. The default value of this is determined by **[[the config|Configuration File#chunk-settings]]**.
 
-`/chunk info`
-* Print information about the current chunk (like its owner, etc)
-
-`/chunk list [page]`
-* Lists the executor's claimed chunks within this world.
-
 `/chunk tnt`
 * Permission: `claimchunk.toggle-tnt`
 * Toggles whether or not TNT can explode in the current chunk even if TNT exploding is disable within claimed chunks inside of **[[the config|Configuration File#chunk-settings]]**.
