@@ -13,7 +13,6 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 * [Economy Settings](#economy-settings)
 * [Data Saving Settings](#data-saving-settings)
 * [MySQL Database Connection Settings](#mysql-database-connection-settings)
-* [Messages Settings](#messages-settings)
 * [Example Configuration File](#example-configuration-file)
 
 ## Basic Settings
@@ -21,6 +20,10 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 `disablePermissions`
 * Default: `false`
 * When enabled, the permissions system will be ignored and users will be treated as if they have the `claimchunk.player` permission by default.
+
+`checkForUpdates`
+* Default: `true`
+* Whether or not the plugin will check for updates when ClaimChunk is loaded
 
 ## Log Settings
 
@@ -58,17 +61,13 @@ The configuration file for ClaimChunk is really quite simple, but if you need a 
 
 These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 
-`errorColor`
-* Default: `RED`
-* The color for error messages to appear.
-
-`successColor`
-* Default: `GREEN`
-* The color for a success message to be shown.
-
 `infoColor`
 * Default: `GOLD`
 * The color for an unimportant message to be shown.
+
+`errorColor`
+* Default: `RED`
+* The color for error messages to appear.
 
 ## Chunk Settings
 
@@ -79,6 +78,10 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 `particlesWhenClaiming`
 * Default: `true`
 * Displays particle effects when a chunk is claimed.
+
+`chunkOutlineParticle`
+* Default: `'SMOKE_LARGE'`
+* What particle effect should be used when chunks are outlined. A full list can [be found here](https://github.com/cjburkey01/ClaimChunk/blob/master/src/main/resources/validParticleEffects.txt)
 
 `automaticUnclaimSeconds`
 * Default: `-1`
@@ -114,7 +117,7 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 * Default: `true`
 * If enabled, players cannot break or place blocks in chunks where they have not been given access by the owner.
 
-`blockPlayerChanges`
+`blockInteractions`
 * Default: `true`
 * If enabled, players cannot interact with chunks where they have not been given access by the owner.
 
@@ -125,6 +128,10 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 `blockCreeper`
 * Default: `true`
 * If enabled, creepers will not explode on claimed land.
+
+`blockWither`
+* Default: `true`
+* If enabled, withers cannot cause damage in claimed territory.
 
 `protectAnimals`
 * Default: `true`
@@ -156,12 +163,6 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 * Default: `true`
 * Whether players with the `claimchunk.admin` permission should be permitted to claim chunks that conflict with WorldGuard regions.
 
-## Dynmap Integration
-
-`defaultColor`
-* Default: `0xFF3333`
-* The default color for players' claimed territories on the map. If players don't have the permission to change their own color, then this is the color that will be used everywhere for ClaimChunk on dynmap.
-
 ## Economy Settings
 
 `enableEconomy`
@@ -176,9 +177,9 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 * Default: `10.0`
 * The refund for unclaiming a chunk.
 
-`firstFree`
-* Default: `true`
-* If enabled, the first chunk a player claims is free.
+`firstFreeChunks`
+* Default: `0`
+* The number of chunks users can claim for no cost before they start getting charged. If this is less than 1, no free chunks will be granted.
 
 ## Data Saving Settings
 
@@ -192,13 +193,17 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 
 ## MySQL Database Connection Settings
 
-`convertOldData`
-* Default: `true`
-* Whether old JSON data should be added into the database when the database is enabled.
-
 `useDatabase`
 * Default: `true`
 * Whether to try to connect to a MySQL database instead of using JSON files for data storage.
+
+`groupRequests`
+* Default: `true`
+* Whether to group requests to the MySQL database together. This means the database will only be queried when the plugin is loading, shutting down, or saving every <data saving interval> minutes. Only set this to `false` if your database is hosted on the same computer as the Minecraft server.
+
+`convertOldData`
+* Default: `true`
+* Whether old JSON data should be added into the database when the database is enabled.
 
 `hostname`
 * Default: `127.0.0.1`
@@ -224,10 +229,6 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 * Default: `false`
 * Whether to print out the SQL statements when they are executed. This is purely for debug purposes and is useless for most users.
 
-## Messages Settings
-
-All the following configuration options allow you to change the messages displayed by the plugin, and should be self-explanatory.
-
 ## Example Configuration File
 
 This is the example configuration file that is provided by default:
@@ -235,6 +236,7 @@ This is the example configuration file that is provided by default:
 ```yaml
 basic:
   disablePermissions: false
+  checkForUpdates: true
 
 log:
   debugSpam: false
@@ -242,19 +244,19 @@ log:
 
 titles:
   useTitlesInsteadOfChat: true
-  useActionBar: false
+  useActionBar: true
   titleFadeInTime: 20
   titleStayTime: 140
   titleFadeOutTime: 20
 
 colors:
-  errorColor: RED
-  successColor: GREEN
   infoColor: GOLD
+  errorColor: RED
 
 chunks:
   maxChunksClaimed: 50
   particlesWhenClaiming: true
+  chunkOutlineParticle: 'SMOKE_LARGE'
   automaticUnclaimSeconds: -1
   unclaimCheckIntervalTicks: 1200
   displayNameOfOwner: true
@@ -268,6 +270,7 @@ protection:
   blockInteractions: true
   blockTnt: true
   blockCreeper: true
+  blockWither: true
   protectAnimals: true
   blockPvp: false
   blockedCmds: []
@@ -289,67 +292,13 @@ data:
   keepJsonBackups: true
 
 database:
-  convertOldData: true
   useDatabase: false
+  groupRequests: true
+  convertOldData: true
   hostname: '127.0.0.1'
   port: 3306
   database: 'MyServer'
   username: 'root'
   password: 'root'
   printDebug: false
-
-messages:
-  errEnterValidNum: 'Please enter a valid number'
-  noPluginPerm: 'You do not have permission to use ClaimChunk.'
-  claimNoPerm: 'You do not have permission to claim chunks.'
-  claimLocationBlock: 'You cannot claim chunks here.'
-  claimAlreadyOwned: 'This chunk is already claimed.'
-  claimTooMany: 'You own the maximum number of chunks.'
-  claimSuccess: 'Chunk claimed for %%PRICE%%!'
-  claimNoCost: 'Free'
-  claimFree: 'First chunk is free!'
-  claimNotEnoughMoney: 'You do not have enough money.'
-  unclaimNoPerm: 'You do not have permission to unclaim chunks.'
-  unclaimNotOwned: 'This chunk is not owned.'
-  unclaimNotOwner: 'You do not own this chunk.'
-  unclaimSuccess: 'Chunk unclaimed!'
-  unclaimRefund: 'You have been refunded %%AMT%%.'
-  unclaimAll: 'Unclaimed %%CHUNKS%% chunks.'
-  accessNoPerm: 'You do not have permission to give access to chunks.'
-  accessHelp: 'Gives <player> access to interact with all blocks in your claimed chunks.'
-  accessHas: '%%PLAYER%% now has access to your chunks.'
-  accessNoLongerHas: '%%PLAYER%% no longer has access to your chunks.'
-  accessToggleMultiple: 'The provided players'' access to your chunks has been toggled.'
-  accessNoPlayer: 'That player has not joined the server before.'
-  accessOneself: 'You already have access to your own chunks.'
-  nameClear: 'Your name has been cleared.'
-  nameNotSet: 'You do not have a custom name set.'
-  nameSet: 'Your name has been set: %%NAME%%.'
-  chunkOwner: 'Entering the territory of %%PLAYER%%.'
-  unknownChunkOwner: 'Entering claimed territory.'
-  chunkSelf: 'Entering your own territory.'
-  chunkLeave: 'Exiting the territory of %%PLAYER%%.'
-  chunkLeaveUnknown: 'Entering unclaimed territory.'
-  chunkLeaveSelf: 'Exiting your territory.'
-  chunkNoEdit: 'You cannot edit chunks owned by %%PLAYER%%.'
-  chunkStay: 'Territory of %%PLAYER%%'
-  autoNoPerm: 'You may not auto-claim chunks.'
-  autoEnabled: 'Automatic claiming enabled.'
-  autoDisabled: 'Automatic claiming disabled.'
-  reloadNoPerm: 'You do not have permission to use that sub command'
-  playerEnterChunk: '%%PLAYER%% has entered your claimed chunk'
-  enabledAlerts: 'Enabled alerts'
-  disabledAlerts: 'Disabled alerts'
-  helpTitle: 'ClaimChunk Help'
-  helpCommandTitle: '%%CMD%% Help'
-  infoTitle: 'Chunk Information'
-  infoPosition: 'Chunk position: &l%%X%%, %%Z%% in %%WORLD%%'
-  infoOwnerNone: '&5None'
-  infoOwnerUnknown: '&7Unknown'
-  infoOwner: 'Chunk owner: &l%%PLAYER%%'
-  infoNameNone: '&7None'
-  infoName: 'Chunk name: &l%%NAME%%'
-  claimsTitle: 'Claims for %%NAME%% in %%WORLD%%'
-  claimsChunk: '%%X%%, %%Z%%'
-  claimsPagination: 'Page %%PAGE%% of %%MAXPAGE%%'
 ```
