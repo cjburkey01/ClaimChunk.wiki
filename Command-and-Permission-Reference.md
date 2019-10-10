@@ -6,6 +6,8 @@ All commands require the `claimchunk.base` permission.
 
 Use `claimchunk.admin` to allow players to modify chunks that are not their own.
 
+Use `claimchunk.update` to allow players to receive a message upon joining that a new version of ClaimChunk is available.
+
 `/chunk help`
 * No permission
 * Displays the in-game command list and descriptions.
@@ -48,10 +50,17 @@ Use `claimchunk.admin` to allow players to modify chunks that are not their own.
 
 `/chunk alert`
 * Permission: `claimchunk.alert`
-* Toggles whether or not you will receive alerts when someone enters your chunks. The default value of this is determined by **[[the config|Configuration File#chunk-settings]]**
+* Toggles whether or not you will receive alerts when someone enters your chunks. The default value of this is determined by **[[the config|Configuration File#chunk-settings]]**.
 
-`claimchunk.admin`
-* Allows editing all chunks as if they were your own.
+`/chunk info`
+* Print information about the current chunk (like its owner, etc)
+
+`/chunk list [page]`
+* Lists the executor's claimed chunks within this world.
+
+`/chunk tnt`
+* Permission: `claimchunk.toggle-tnt`
+* Toggles whether or not TNT can explode in the current chunk even if TNT exploding is disable within claimed chunks inside of **[[the config|Configuration File#chunk-settings]]**.
 
 `claimchunk.player`
 * Gives the player the following abilities:
