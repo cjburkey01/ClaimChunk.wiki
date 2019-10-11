@@ -32,13 +32,22 @@ Use `claimchunk.update` to allow players to receive a message upon joining that 
 * Permission: `claimchunk.unclaim`
 * Unclaims the chunk that the executor is currently standing on, but only if they are the owner.
 
+`/chunk unclaimall [acrossAllWorlds]`
+* Permission: `claimchunk.unclaim`
+* Unclaims the chunk that the executor is currently standing on, but only if they are the owner.
+* Unclaim all chunks of the executor. If `[acrossAllWorlds]` is `true`, then all chunks across all worlds will be unclaimed. If it is not `true` or not provided, then only chunks within the current world will be unclaimed.
+
 `/chunk adminunclaim`
 * Permission: `claimchunk.admin`
 * Unclaim the current chunk whether or not the executor is the chunk's owner.
 
+`/chunk adminunclaimall <player> [acrossAllWorlds]`
+* Permission: `claimchunk.admin`
+* Unclaim all chunks of the provided player. If `[acrossAllWorlds]` is `true`, then all chunks across all worlds will be unclaimed from that user. If it is not `true` or not provided, then only chunks within the current world will be unclaimed.
+
 `/chunk access [player]`
 * Permission: `claimchunk.access`
-* Gives `[player]` access to all of the executor's chunks. They still cannot claim over the chunks or unclaim them, but they may interact with the blocks inside the chunks. If no player is provided this will list all players with access to the executor of this command.
+* Toggles access for `[player]` to all of the executor's chunks. They still cannot claim over the chunks or unclaim them, but they may interact with the blocks inside the chunks. If no player is provided this will list all players with access to the executor of this command.
 
 `/chunk name [name]`
 * No permission
@@ -55,6 +64,10 @@ Use `claimchunk.update` to allow players to receive a message upon joining that 
 `/chunk tnt`
 * Permission: `claimchunk.toggle-tnt`
 * Toggles whether or not TNT can explode in the current chunk even if TNT exploding is disable within claimed chunks inside of **[[the config|Configuration File#chunk-settings]]**.
+
+`/chunk reload`
+* Permission: `claimchunk.admin`
+* Reload the config, messages, and data management system for ClaimChunk.
 
 `claimchunk.player`
 * Gives the player the following abilities:
