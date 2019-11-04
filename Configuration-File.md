@@ -107,7 +107,8 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 `disabledWorlds`
 * Default: `[]`
 * An array of worlds in which ClaimChunk will not be usable by normal players. If `worldguard.allowAdminOverride` is true, however, admins may override this and claim chunks in these worlds.
-* Example: To disable ClaimChunk in the `Spawn` and `Hungergames` worlds, you'd use this: ```yaml
+* Example: To disable ClaimChunk in the `Spawn` and `Hungergames` worlds, you'd use this:
+```yaml
   disabledWorlds:
   - 'Spawn'
   - 'Hungergames'
