@@ -74,6 +74,7 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 `maxChunksClaimed`
 * Default: `50`
 * If set to an integer above `0`, that integer will be the limit on chunks a single player may own at one time.
+* This value is *overridden* by the [**ranks system**](https://github.com/cjburkey01/ClaimChunk/wiki/Ranks-System)!
 
 `particlesWhenClaiming`
 * Default: `true`
@@ -133,9 +134,9 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 * Default: `true`
 * If enabled, withers cannot cause damage in claimed territory.
 
-`protectAnimals`
+`protectEntities`
 * Default: `true`
-* If enabled, other players will be unable to kill entities in a claimed chunk without access.
+* If enabled, other players will be unable to damage entities in a claimed chunk without access.
 
 `blockPvp`
 * Default: `false`
@@ -271,7 +272,7 @@ protection:
   blockTnt: true
   blockCreeper: true
   blockWither: true
-  protectAnimals: true
+  protectEntities: true
   blockPvp: false
   blockedCmds: []
   disableOfflineProtect: false
