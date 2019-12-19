@@ -28,6 +28,10 @@ Use `claimchunk.update` to allow players to receive a message upon joining that 
 * Permission: `claimchunk.auto`
 * Toggles autoclaiming mode. If this mode is enabled, the player will attempt to claim any chunk they enter.
 
+`/chunk give <player>`
+* Permission: `claimchunk.claim`
+* Transfers ownership of the current chunk to the provided player (if the executor is the owner of this chunk)
+
 `/chunk unclaim`
 * Permission: `claimchunk.unclaim`
 * Unclaims the chunk that the executor is currently standing on, but only if they are the owner.
