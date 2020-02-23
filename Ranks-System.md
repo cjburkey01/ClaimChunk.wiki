@@ -19,4 +19,4 @@ In this case, the rank `anotherRandomExampleRank` may claim up to 200 chunks whi
 
 ## Granting Ranks
 
-Users are put into ranks with the permission `claimchunk.chunk.<RANK NAME>`. For example: `claimchunk.claim.someRandomExampleRank` would allow the player to claim up to 100 chunks.
+Users are put into ranks with the permission `claimchunk.claim.<RANK NAME>`. For example: `claimchunk.claim.someRandomExampleRank` would allow the player to claim up to 100 chunks.
