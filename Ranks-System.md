@@ -2,7 +2,7 @@ Ranks allow different users to claim up to different numbers of chunks. For exam
 
 ## Ranks File
 
-The ranks file can be found within the ClaimChunk data folder: `<SERVER FOLDER>/plugins/ClaimChunk/data/ranks.json`. The ranks are simply an array of objects containing the rank name and the number of maximum chunks. By default, the file will be filled with the following example:
+The ranks file can be found within the ClaimChunk data folder: (0.0.22 and prior) `<SERVER FOLDER>/plugins/ClaimChunk/data/ranks.json` or (0.0.23 and later) `<SERVER FOLDER>/plugins/ClaimChunk/ranks.json`. The ranks are simply an array of objects containing the rank name and the number of maximum chunks. By default, the file will be filled with the following example:
 ```json
 [
   {
