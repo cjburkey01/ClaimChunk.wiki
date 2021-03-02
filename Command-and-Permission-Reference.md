@@ -31,7 +31,6 @@ Use `claimchunk.update` to allow players to receive a message upon joining that 
 `/chunk give <player>`
 * Permission: `claimchunk.give`
 * Transfers ownership of the current chunk to the provided player (if the executor is the owner of this chunk)
-> Note: chunk giving must be [enabled in the config](https://github.com/cjburkey01/ClaimChunk/wiki/Configuration-File#chunk-settings).
 
 `/chunk unclaim`
 * Permission: `claimchunk.unclaim`
