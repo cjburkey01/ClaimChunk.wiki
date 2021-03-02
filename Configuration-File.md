@@ -84,13 +84,6 @@ These colors apply to the messages whether `useTitlesInsteadOfChat` is enabled.
 * Default: `'SMOKE_LARGE'`
 * What particle effect should be used when chunks are outlined. A full list can [be found here](https://github.com/cjburkey01/ClaimChunk/blob/master/src/main/resources/validParticleEffects.txt)
 
-`allowChunkGive`
-* Default: `true`
-* Allow players to use `/chunk give` and give chunks to other players. This enables a pseudo-plots system where one player could charge other players money for "prime real estate" or something to that effect.
-* Note: This does not charge the receiving player for the chunk or give the previous owner a refund.
-  * The receiving player **is** able to sell off the chunk and receive the refund, however.
-  * In essence, if Ply1 buys the chunk, gives it to Ply2 and Ply2 sells it, Ply2 will receive the money.
-
 `automaticUnclaimSeconds`
 * Default: `-1`
 * Enable automatic unclaiming of inactive players' chunks.
