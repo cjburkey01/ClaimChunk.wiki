@@ -1,4 +1,4 @@
-ClaimChunk provides the following placeholders for clip's [Placeholder API](https://www.spigotmc.org/resources/placeholderapi.6245/):
+ClaimChunk provides the following placeholders for clip's [Placeholder API](https://www.spigotmc.org/resources/placeholderapi.6245/) when it is detected:
 
 * `%claimchunk_my_name%` yields the display name for this player's chunks.
 > Note: this is set via the `/chunk name [NAME]` command. `/chunk name` can be used to clear the custom name and revert to your username.
