@@ -6,6 +6,7 @@ ClaimChunk provides the following placeholders for clip's [Placeholder API](http
 * `%claimchunk_my_claims%` yields the number of chunks you have claimed across all worlds.
 
 * `%claimchunk_my_max_claims%` yields the total number of chunks that this player will be able to claim.
+* `%claimchunk_my_remaining_claims%` yields the number of chunks that this player will be able to claim before they hit their limit.
 > Note: defined by the [config default](https://github.com/cjburkey01/ClaimChunk/wiki/Configuration-File#chunk-settings) and [[the ranks system|Ranks System]].
 
 * `%claimchunk_am_trusted%` yields the following messages from the `messages.json` file:
