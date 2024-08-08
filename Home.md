@@ -1,3 +1,5 @@
+### THIS WIKI WILL BE MOVING TO THE [ClaimChunk WEBSITE](https://claimchunk.cjburkey.com) SOON :)
+
 Welcome to the ClaimChunk wiki!
 
 If you want information on the available commands and/or permissions, see [[The Command and Permission Reference Page|Command and Permission Reference]].
